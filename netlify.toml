@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/checkout"
+  to = "/checkout.html"
+  status = 200

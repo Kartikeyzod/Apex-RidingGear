@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Apex Gear</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/" style="font-family:'Montserrat'; font-weight:800; font-size:1.8rem; color:white; text-decoration:none;">APEX <span style="color:#ff4d00;">GEAR</span></a>
+            </div>
+            <ul class="nav-links">
+                <!-- Nav will be injected by JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <main class="product-detail-container">
+        <div id="product-details">
+            <p>Loading product details...</p>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        // Specific logic for product detail page
+        document.addEventListener('DOMContentLoaded', () => {
+            const productId = window.location.pathname.split('/').pop();
+            fetch('/api/products')
+                .then(res => res.json())
+                .then(products => {
+                    const p = products.find(x => x.id == productId);
+                    if (p) {
+                        document.getElementById('product-details').innerHTML = `
+                            <div class="detail-grid">
+                                <div class="detail-image">
+                                    <img src="${p.image}" alt="${p.name}">
+                                </div>
+                                <div class="detail-info">
+                                    <h1>${p.name}</h1>
+                                    <p class="category">${p.category}</p>
+                                    <p class="description">${p.description}</p>
+                                    <p class="price">₹${p.price}</p>
+                                    <button class="btn-add" onclick="addToCart(${p.id}, '${p.name}', ${p.price})">Add to Cart</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+        });
+    </script>
+</body>
+</html>

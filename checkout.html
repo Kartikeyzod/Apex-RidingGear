@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Apex Gear</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/" style="font-family:'Montserrat'; font-weight:800; font-size:1.8rem; color:white; text-decoration:none;">APEX <span style="color:#ff4d00;">GEAR</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+        <h1>Checkout</h1>
+        <div class="checkout-grid">
+            <div class="order-summary">
+                <h2>Your Order</h2>
+                <div id="cart-items">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="insurance-box">
+                    <label>
+                        <input type="checkbox" id="insurance-toggle"> Add Apex Protection Insurance (₹499)
+                    </label>
+                    <p class="hint">Covers crash damage and theft.</p>
+                </div>
+                <div class="totals">
+                    <p>Subtotal: ₹<span id="subtotal">0</span></p>
+                    <p>Insurance: ₹<span id="insurance-cost">0</span></p>
+                    <hr>
+                    <h3>Total: ₹<span id="total-price">0</span></h3>
+                </div>
+            </div>
+
+            <div class="payment-gateway">
+                <h2>Dummy Payment Gateway</h2>
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 1234 5678" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Expiry</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" placeholder="***" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-pay" id="pay-button">Pay Now</button>
+                </form>
+                <div id="payment-status" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Processing Payment...</p>
+                </div>
+                <div id="success-msg" class="hidden">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Order Placed Successfully!</h3>
+                    <p>Thank you for choosing Apex Gear.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
